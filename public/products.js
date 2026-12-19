@@ -38,6 +38,65 @@ export function productShowcase(entries, home = false) {
 }
 
 export function startCarousel(root) {
+  const template = root.querySelector('template[data-until]');
+  if (!template) return runCarousel(root);
+  const deadline = Date.parse(template.dataset.until);
+  template.remove();
+  if (!(Date.now() < deadline)) return runCarousel(root);
+
+  const track = root.querySelector('.product-track');
+  const controls = root.querySelector('.product-dots');
+  const greeting = template.content.querySelector('.greeting');
+  const marker = template.content.querySelector('[data-slide]');
+  track.prepend(greeting);
+  controls.prepend(marker);
+  root.dataset.greeting = '';
+  reset();
+  let stop = runCarousel(root), expiryTimer;
+  const listeners = new AbortController();
+  function reset() {
+    track.style.transition='none';
+    track.style.transform='translateX(0%)';
+    const count=track.children.length;
+    [...track.children].forEach((slide,i)=>{
+      slide.inert=i!==0;
+      slide.setAttribute('aria-hidden',String(i!==0));
+      slide.classList.remove('zooming');
+      if(slide!==greeting) slide.setAttribute('aria-label',
+        slide.getAttribute('aria-label').replace(/^\d+ z \d+:/, (i+1)+' z '+count+':'));
+    });
+    [...controls.children].forEach((dot,i)=>{
+      dot.dataset.slide=String(i);
+      dot.setAttribute('aria-current',String(i===0));
+    });
+    root.querySelector('.product-counter').textContent='01 / '+String(count).padStart(2,'0');
+    void track.offsetWidth;
+    track.style.transition='';
+  }
+  function checkDeadline() {
+    clearTimeout(expiryTimer);
+    const remaining = deadline - Date.now();
+    if (remaining > 0) {
+      expiryTimer=setTimeout(checkDeadline, Math.min(remaining, 86400000));
+      return;
+    }
+    listeners.abort();
+    stop();
+    greeting.remove();
+    marker.remove();
+    delete root.dataset.greeting;
+    root.style.removeProperty('--elapsed');
+    reset();
+    stop=runCarousel(root);
+  }
+  // Also expire a page that was asleep or restored from the back-forward cache.
+  document.addEventListener('visibilitychange',checkDeadline,{signal:listeners.signal});
+  window.addEventListener('pageshow',checkDeadline,{signal:listeners.signal});
+  checkDeadline();
+  return ()=>{clearTimeout(expiryTimer);listeners.abort();stop();};
+}
+
+function runCarousel(root) {
   const track = root.querySelector('.product-track'), viewport = root.querySelector('.product-viewport');
   const slides = [...track.children], n = slides.length;
   if (!n) return () => {};
@@ -137,7 +196,7 @@ export function startCarousel(root) {
       sound.classList.toggle('audible',!video.muted);
       if (!video.muted && video.paused) setPause(false);
     });
-  } else {
+  } else if (!root.hasAttribute('data-scene')) {
     on(root,'pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule();}});
     on(root,'pointerleave',()=>{hovered=false;schedule();});
     on(root,'focusin',()=>{focused=true;schedule();});
@@ -158,6 +217,7 @@ export function startCarousel(root) {
     if(visible!==inView){visible=inView;schedule();}
   },{threshold:.15});
   observer.observe(root);
+  if (!video && root.hasAttribute('data-scene')) slides[0].classList.add('zooming');
   root.dataset.active='0'; setPause(stopped);
   return ()=>{abort.abort();observer.disconnect();clearTimeout(timer);clearTimeout(endTimer);clearTimeout(watchdog);cancelAnimationFrame(frame);video?.pause();clone.remove();};
 }
