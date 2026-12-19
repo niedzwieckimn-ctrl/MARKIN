@@ -46,9 +46,11 @@ export function startCarousel(root) {
 
   const track = root.querySelector('.product-track');
   const controls = root.querySelector('.product-dots');
-  const greeting = template.content.querySelector('.greeting');
-  const marker = template.content.querySelector('[data-slide]');
+  const content = document.importNode(template.content, true);
+  const greeting = content.querySelector('.greeting');
+  const marker = content.querySelector('[data-slide]');
   track.prepend(greeting);
+  greeting.querySelector('video').load();
   controls.prepend(marker);
   root.dataset.greeting = '';
   reset();
