@@ -20,7 +20,9 @@ button.product-card-photo{display:block;width:100%;padding:0;border:0;text-align
 @media (prefers-reduced-motion:no-preference) {
   .campaign .scene.zooming .scene-photo { animation:markin-zoom 4.65s linear both; }
   .campaign:not(.is-playing) .scene.zooming .scene-photo { animation-play-state:paused; }
-  .campaign-overlay { transition:opacity .32s ease; }
+  .campaign-overlay { transition:opacity .32s ease .48s; }
+  .greeting-copy, .film-audio { transition:opacity .18s ease; }
+  .greeting[aria-hidden="true"] .greeting-copy, .greeting[aria-hidden="true"] .film-audio { opacity:0; }
 }
 .campaign[data-greeting][data-active="0"] .campaign-overlay { visibility:hidden; opacity:0; }
 .campaign[data-greeting][data-active="0"] .product-dots button:first-child span {
