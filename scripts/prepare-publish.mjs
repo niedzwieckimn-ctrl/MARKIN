@@ -6,6 +6,7 @@ const src=path.join(root,'public'),target=path.join(root,'markin-publish');
 const json=async f=>JSON.parse(await fs.readFile(path.join(root,f),'utf8'));
 const active=new Set(['index','oferta','partnerzy','zadbaj-o-swoja-kostke','nowosci','realizacje','projektowanie','o-firmie','poradnik','kontakt','prywatnosc','404'].map(n=>n+'.html'));
 active.add('assets/markin-swieta-2026.mp4');
+active.add('assets/markin-swieta-pokaz.mp4');
 active.add('assets/markin-swieta-2026.webp');
 for(const f of ['app.js','catalog.js','product-experience.js','products.js','partner-hosts.js','product-notes.js','styles.css','products.css','compact.css','partners.css','sitemap.xml','robots.txt','data/partner-news.json','dokumenty/ogolne-warunki-sprzedazy.pdf','assets/logo.png','assets/favicon.png'])active.add(f);
 for(const n of await fs.readdir(path.join(src,'assets/fonts')))if(n.endsWith('.woff2')||n.endsWith('.txt'))active.add('assets/fonts/'+n);

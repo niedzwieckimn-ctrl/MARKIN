@@ -1,32 +1,19 @@
-<div class="holiday-band">
-  <a class="holiday-link wrap" href="assets/markin-swieta-2026.mp4" aria-haspopup="dialog" aria-controls="holiday-film">
-    <img src="assets/markin-swieta-2026.webp" alt="" width="800" height="340">
-    <span class="holiday-title">Świąteczne życzenia od MARKIN</span>
-    <span class="holiday-play"><span aria-hidden="true">▶</span> Zobacz film <small>15 s</small></span>
-  </a>
-</div>
-<dialog id="holiday-film" aria-label="Świąteczne życzenia od MARKIN">
-  <form method="dialog"><button type="submit" autofocus>Zamknij ×</button></form>
-  <video controls playsinline preload="none" src="assets/markin-swieta-2026.mp4" aria-label="Życzenia świąteczne dla klientów i partnerów MARKIN" aria-describedby="holiday-text"></video>
-  <p id="holiday-text" class="visually-hidden">Niech każda droga prowadzi do domu. Spokojnych Świąt pełnych ciepła i radości. Szczęśliwego 2027 roku! Dziękujemy Klientom i Partnerom za zaufanie i współpracę. MARKIN.PL. Dom zaczyna się na zewnątrz.</p>
-</dialog>
-<script>
-(() => {
-  const film = document.getElementById('holiday-film');
-  if (!film.showModal) return;
-  const video = film.querySelector('video');
-  document.querySelector('.holiday-link').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    film.showModal();
-    video.play().catch(() => { /* Native controls remain available. */ });
-  });
-  film.addEventListener('click', event => {
-    if (event.target === film) film.close();
-  });
-  film.addEventListener('close', () => {
-    video.pause();
-    video.currentTime = 0;
-  });
-})();
-</script>
+<article class="product-slide greeting" role="group" aria-roledescription="slajd" aria-label="Życzenia świąteczne MARKIN">
+  <video muted playsinline preload="auto" poster="assets/markin-swieta-2026.webp" src="assets/markin-swieta-pokaz.mp4" aria-label="Zimowy podjazd i ścieżka prowadząca do rozświetlonego domu"></video>
+  <div class="greeting-copy wrap">
+    <div class="wish"><span>Niech każda droga</span><em>prowadzi do domu.</em></div>
+    <div class="wish"><span>Spokojnych Świąt</span><em>pełnych ciepła i radości.</em></div>
+    <div class="wish wish-end">
+      <span>Szczęśliwego <em>2027 roku!</em></span>
+      <p>Dziękujemy Klientom i Partnerom<br>za zaufanie i współpracę.</p>
+      <img src="assets/logo.png" width="532" height="89" alt="MARKIN.PL">
+      <small>Dom zaczyna się na zewnątrz.</small>
+    </div>
+  </div>
+  <button class="film-audio" type="button" aria-label="Włącz dźwięk">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+    </svg>
+    <span>Włącz dźwięk</span>
+  </button>
+</article>
