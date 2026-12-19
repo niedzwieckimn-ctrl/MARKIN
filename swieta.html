@@ -1,0 +1,32 @@
+<div class="holiday-band">
+  <a class="holiday-link wrap" href="assets/markin-swieta-2026.mp4" aria-haspopup="dialog" aria-controls="holiday-film">
+    <img src="assets/markin-swieta-2026.webp" alt="" width="800" height="340">
+    <span class="holiday-title">Świąteczne życzenia od MARKIN</span>
+    <span class="holiday-play"><span aria-hidden="true">▶</span> Zobacz film <small>15 s</small></span>
+  </a>
+</div>
+<dialog id="holiday-film" aria-label="Świąteczne życzenia od MARKIN">
+  <form method="dialog"><button type="submit" autofocus>Zamknij ×</button></form>
+  <video controls playsinline preload="none" src="assets/markin-swieta-2026.mp4" aria-label="Życzenia świąteczne dla klientów i partnerów MARKIN" aria-describedby="holiday-text"></video>
+  <p id="holiday-text" class="visually-hidden">Niech każda droga prowadzi do domu. Spokojnych Świąt pełnych ciepła i radości. Szczęśliwego 2027 roku! Dziękujemy Klientom i Partnerom za zaufanie i współpracę. MARKIN.PL. Dom zaczyna się na zewnątrz.</p>
+</dialog>
+<script>
+(() => {
+  const film = document.getElementById('holiday-film');
+  if (!film.showModal) return;
+  const video = film.querySelector('video');
+  document.querySelector('.holiday-link').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.showModal();
+    video.play().catch(() => { /* Native controls remain available. */ });
+  });
+  film.addEventListener('click', event => {
+    if (event.target === film) film.close();
+  });
+  film.addEventListener('close', () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+})();
+</script>
