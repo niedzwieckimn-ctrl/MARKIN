@@ -26,7 +26,8 @@ button.product-card-photo{display:block;width:100%;padding:0;border:0;text-align
 #holiday-film { width:min(440px,94vw,calc((95vh - 48px)*.5625)); width:min(440px,94vw,calc((95dvh - 48px)*.5625)); border:0; border-radius:10px; background:var(--ink); color:white; margin:auto; padding:0; }
 #holiday-film::backdrop { background:#061712d9; }
 #holiday-film form { display:flex; justify-content:flex-end; }
-#holiday-film button { padding:0 16px; height:46px; font-size:.93rem; }
+#holiday-film button { padding:0 16px; height:46px; font-size:.93rem; font-weight:700; color:#fff; background:transparent; border:0; }
+#holiday-film button:hover { color:var(--green); }
 #holiday-film button:focus-visible { outline-offset:-4px; }
 #holiday-film video { display:block; width:100%; aspect-ratio:9/16; background:#000; }
 html:has(#holiday-film[open]) { overflow:hidden; }
